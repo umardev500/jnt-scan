@@ -298,6 +298,18 @@ export default function ReportTable({ data, printedList, onAddToPrintedList, onR
   const getDownColor = (state: false | "asc" | "desc") =>
     state === "desc" ? "text-blue-600" : "text-gray-300";
 
+  const rowHoverClass =
+    "group-hover:bg-gray-100 dark:group-hover:bg-gray-800/70";
+
+  const cellClass = `
+    border border-gray-200 dark:border-gray-800
+    px-6 py-2.5
+    text-sm text-gray-700 dark:text-gray-300
+    whitespace-nowrap
+    transition-colors duration-150
+    ${rowHoverClass}
+  `;
+
   return (
     <div className="overflow-x-auto border border-gray-300 bg-white dark:border-gray-800 dark:bg-gray-900">
       <table className="min-w-full table-auto border-collapse">
@@ -384,58 +396,40 @@ export default function ReportTable({ data, printedList, onAddToPrintedList, onR
           {table.getRowModel().rows.map((row, idx) => (
             <tr
               key={row.id}
-              className="
-            border
-            border-gray-200
-            transition-colors
-            duration-150
-
-            hover:bg-gray-100
-
-            dark:border-gray-800
-            dark:hover:bg-gray-800/70
-          "
+              className="group border border-gray-200 dark:border-gray-800"
             >
               {row.getVisibleCells().map((cell) => {
                 const isNumberCol = cell.column.id === "rowNumber";
                 const isActionCol = cell.column.id === "action";
 
+                const stickyClass = isNumberCol
+                  ? `
+              sticky left-0 z-10
+              bg-gray-50 dark:bg-gray-900
+              group-hover:bg-gray-100
+              dark:group-hover:bg-gray-800/70
+            `
+                  : isActionCol
+                    ? `
+                sticky right-0 z-10
+                bg-white dark:bg-gray-900
+                group-hover:bg-gray-100
+                dark:group-hover:bg-gray-800/70
+              `
+                    : "";
+
+                const visibilityClass = isActionCol
+                  ? "hidden lg:table-cell"
+                  : "";
+
                 return (
                   <td
                     key={cell.id}
                     className={`
-                  border
-                  border-gray-200
-                  px-6
-                  py-2.5
-                  text-sm
-                  text-gray-700
-                  whitespace-nowrap
-                  transition-colors
-
-                  dark:border-gray-800
-                  dark:text-gray-300
-
-                  ${isNumberCol
-                        ? "sticky left-0 z-10 bg-gray-50 dark:bg-gray-900"
-                        : ""
-                      }
-
-                  ${isActionCol
-                        ? "sticky right-0 z-10 bg-white dark:bg-gray-900"
-                        : ""
-                      }
-
-                  ${isActionCol
-                        ? "hidden lg:table-cell"
-                        : ""
-                      }
-
-                  ${!isNumberCol && !isActionCol
-                        ? "dark:bg-gray-900"
-                        : ""
-                      }
-                `}
+              ${cellClass}
+              ${stickyClass}
+              ${visibilityClass}
+            `}
                   >
                     {isNumberCol
                       ? idx + 1
