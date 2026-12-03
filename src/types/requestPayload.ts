@@ -2,7 +2,7 @@ export type RequestPayload = {
   current: number;
   size: number;
 
-  shipmentState: 2 | 3;
+  shipmentState?: 1 | 2 | 3 | 4 | 5;
 
   tmsType: number;
   sendNetworkCode: string;

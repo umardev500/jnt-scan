@@ -138,7 +138,7 @@ export default function ReportPage() {
 
     setFilters((prev) => ({
       ...prev,
-      [name]: name === "shipmentState" ? Number(value) : name === "shipmentName"
+                    [name]: name === "shipmentState" ? (value === "all" ? "all" : Number(value)) : name === "shipmentName"
         ? value.toUpperCase()
         : value,
     }));
@@ -646,6 +646,7 @@ export default function ReportPage() {
                 dark:focus:ring-blue-500/20
               "
                   >
+                    <option value="all">Semua</option>
                     <option value={1}>Terjadwal</option>
                     <option value={2}>Menunggu Proses</option>
                     <option value={3}>Dalam Perjalanan</option>

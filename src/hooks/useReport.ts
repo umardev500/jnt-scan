@@ -22,7 +22,9 @@ export const useReport = (filters: ReportFilter) => {
       const payload = {
         current: 1,
         size: 100,
-        shipmentState: params.shipmentState,
+        ...(params.shipmentState === "all"
+          ? {}
+          : { shipmentState: params.shipmentState }),
         tmsType: 1,
         sendNetworkCode: "BTN777",
         timeType: 2,
@@ -32,9 +34,27 @@ export const useReport = (filters: ReportFilter) => {
         shipmentName: params.shipmentName,
       };
 
-      const response = await getReports(payload, apiUrl);
+      const firstResponse = await getReports(payload, apiUrl);
+      const allRecords = [...firstResponse.data.records];
+      const total = firstResponse.data.total;
+      const reportedPages = firstResponse.data.pages;
+      const pagesFromTotal = total > allRecords.length
+        ? Math.ceil(total / Math.max(allRecords.length, 1))
+        : 1;
+      const pageCount = Math.min(
+        1000,
+        Math.max(reportedPages || 1, pagesFromTotal),
+      );
 
-      setData(response.data.records);
+      for (let current = 2; current <= pageCount; current += 1) {
+        const pageResponse = await getReports({ ...payload, current }, apiUrl);
+        const pageRecords = pageResponse.data.records;
+
+        if (pageRecords.length === 0) break;
+        allRecords.push(...pageRecords);
+      }
+
+      setData(allRecords);
     } catch (err) {
       console.log(err);
       setError("Failed to fetch report");

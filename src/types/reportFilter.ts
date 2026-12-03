@@ -1,5 +1,5 @@
 export type ReportFilter = {
-  shipmentState: 2 | 3; // only allowed values
+  shipmentState: "all" | 1 | 2 | 3 | 4 | 5;
   startTime: string;
   endTime: string;
   shipmentName?: string;
