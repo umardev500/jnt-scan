@@ -1,4 +1,4 @@
-// copy only task codes (2nd td) starting with "JBGX"
+// Copy only task codes (2nd td) starting with "JBGX"
 const rows = [...document.querySelectorAll("tr.group")];
 
 const values = rows
@@ -8,4 +8,8 @@ const values = rows
   })
   .filter(code => /^JBGX/i.test(code));
 
+// Log total
+console.log(`Total JBGX codes: ${values.length}`);
+
+// Copy to clipboard
 copy(values.join("\n"));
